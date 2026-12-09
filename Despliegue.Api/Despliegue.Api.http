@@ -1,0 +1,6 @@
+@Despliegue.Api_HostAddress = http://localhost:5190
+
+GET {{Despliegue.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

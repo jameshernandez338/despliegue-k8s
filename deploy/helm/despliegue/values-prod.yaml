@@ -1,0 +1,13 @@
+# Override para entorno de producción/despliegue en Argo CD
+replicaCount: 2
+
+appConfig:
+  entorno: "Producción (Override)"
+
+resources:
+  requests:
+    cpu: "150m"
+    memory: "192Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"

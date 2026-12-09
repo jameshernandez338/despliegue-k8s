@@ -1,0 +1,10 @@
+syntax : glob
+.vs/
+Despliegue.Api/bin/
+Despliegue.Api/obj/
+Despliegue.Api/Properties/PublishProfiles/FolderProfile.pubxml.user
+Despliegue.Application/bin/
+Despliegue.Application/obj/
+Despliegue.Tests/bin/
+Despliegue.Tests/obj/
+

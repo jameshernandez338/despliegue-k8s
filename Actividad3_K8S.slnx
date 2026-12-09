@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Despliegue.Api/Despliegue.Api.csproj" />
+  <Project Path="Despliegue.Application/Despliegue.Application.csproj" />
+  <Project Path="Despliegue.Tests/Despliegue.Tests.csproj" />
+</Solution>
