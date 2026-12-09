@@ -27,13 +27,13 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           livenessProbe:
             httpGet:
-              path: /health
+              path: /api/DevOpsInformacion/k8s
               port: {{ .Values.containerPort }}
             initialDelaySeconds: 10
             periodSeconds: 15
           readinessProbe:
             httpGet:
-              path: /health
+              path: /api/DevOpsInformacion/k8s
               port: {{ .Values.containerPort }}
             initialDelaySeconds: 5
             periodSeconds: 10
