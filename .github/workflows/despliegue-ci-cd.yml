@@ -1,0 +1,51 @@
+name: Despliegue API CI-CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Despliegue.Api/**"
+      - "Despliegue.Application/**"
+      - "Despliegue.Tests/**"
+      - ".github/workflows/despliegue-ci-cd.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  test-build-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar SDK .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Ejecutar pruebas unitarias
+        run: dotnet test ./Despliegue.Tests/Despliegue.Tests.csproj --configuration Release
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Despliegue.Api/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/despliegue-api:${{ github.sha }}
+
+      - name: Actualizar tag en Helm values.yaml
+        run: |
+          sed -i 's|tag: ".*"|tag: "${{ github.sha }}"|' deploy/helm/despliegue/values.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deploy/helm/despliegue/values.yaml
+          git commit -m "chore(despliegue): actualizar tag a ${{ github.sha }}" || echo "Sin cambios"
+          git push
