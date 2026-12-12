@@ -6,7 +6,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/jameshernandez338/despliegue-api
-  tag: "81039acc3d11bbdde0b7ac71c2014139c29083d5"
+  tag: "de8d5577448696a42b5a7565e83288c33aa9205b"
   pullPolicy: IfNotPresent
 
 service:
